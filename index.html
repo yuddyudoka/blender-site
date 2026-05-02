@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VORTEX — Blend Beyond Limits</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-brand">VORTEX</div>
+    <div class="loader-bar-wrap">
+      <div id="loader-bar"></div>
+    </div>
+    <div id="loader-percent">0%</div>
+  </div>
+
+  <!-- FIXED HEADER -->
+  <header class="site-header">
+    <div class="header-logo">VORTEX</div>
+    <nav class="header-nav">
+      <a href="#" class="nav-link">Power</a>
+      <a href="#" class="nav-link">Design</a>
+      <a href="#" class="nav-link">Buy</a>
+    </nav>
+  </header>
+
+  <!-- HERO — standalone 100vh, pure black, circle-wipes into canvas -->
+  <section class="hero-standalone" id="hero">
+    <div class="hero-inner">
+      <span class="hero-label">001 / Introducing</span>
+      <h1 class="hero-heading">
+        <span class="hero-word">BLEND</span>
+        <span class="hero-word">BEYOND</span>
+        <span class="hero-word">LIMITS</span>
+      </h1>
+      <p class="hero-tagline">Professional-grade power. Extraordinary results.</p>
+    </div>
+    <div class="scroll-indicator">
+      <span>SCROLL</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- CANVAS — fixed, full viewport, revealed via circle-wipe -->
+  <div class="canvas-wrap" id="canvas-wrap">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- DARK OVERLAY — for stats section -->
+  <div id="dark-overlay"></div>
+
+  <!-- MARQUEE 1 — slides on scroll -->
+  <div class="marquee-wrap" id="marquee-1" data-scroll-speed="-25">
+    <div class="marquee-text">BLEND &nbsp;·&nbsp; EXTRACT &nbsp;·&nbsp; EMULSIFY &nbsp;·&nbsp; CRUSH &nbsp;·&nbsp; BLEND &nbsp;·&nbsp; EXTRACT &nbsp;·&nbsp; EMULSIFY &nbsp;·&nbsp; CRUSH &nbsp;·&nbsp; BLEND &nbsp;·&nbsp; EXTRACT &nbsp;·&nbsp;</div>
+  </div>
+
+  <!-- MARQUEE 2 -->
+  <div class="marquee-wrap" id="marquee-2" data-scroll-speed="20">
+    <div class="marquee-text">25,000 RPM &nbsp;·&nbsp; 2HP MOTOR &nbsp;·&nbsp; 64 OZ &nbsp;·&nbsp; 5-YEAR WARRANTY &nbsp;·&nbsp; 25,000 RPM &nbsp;·&nbsp; 2HP MOTOR &nbsp;·&nbsp; 64 OZ &nbsp;·&nbsp; 5-YEAR WARRANTY &nbsp;·&nbsp;</div>
+  </div>
+
+  <!-- SCROLL CONTAINER — 900vh, sections positioned absolutely -->
+  <div id="scroll-container">
+
+    <!-- SECTION 1: Power — slide-left, align-left, 8–22% -->
+    <section class="scroll-section section-content align-left"
+             data-enter="8" data-leave="22" data-animation="slide-left">
+      <div class="section-inner">
+        <span class="section-label">002 / Power</span>
+        <h2 class="section-heading">ENGINEERED<br>FOR POWER</h2>
+        <p class="section-body">A professional-grade 2HP motor with patented cooling technology. No overheating. No slowdown. Pure, sustained power through every blend.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Precision — slide-right, align-right, 24–38% -->
+    <section class="scroll-section section-content align-right"
+             data-enter="24" data-leave="38" data-animation="slide-right">
+      <div class="section-inner">
+        <span class="section-label">003 / Control</span>
+        <h2 class="section-heading">PRECISION<br>AT EVERY<br>SPEED</h2>
+        <p class="section-body">10 variable speed settings and 6 smart pre-set programs. Whisper-quiet operation that doesn't interrupt your morning.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Build quality — scale-up, align-left, 40–52% -->
+    <section class="scroll-section section-content align-left"
+             data-enter="40" data-leave="52" data-animation="scale-up">
+      <div class="section-inner">
+        <span class="section-label">004 / Craft</span>
+        <h2 class="section-heading">BUILT<br>TO LAST</h2>
+        <p class="section-body">Aircraft-grade stainless blades. Shatterproof Tritan jar. Every component engineered to outlast the competition by years.</p>
+      </div>
+    </section>
+
+    <!-- STATS SECTION — stagger-up, center, dark overlay, 54–68% -->
+    <section class="scroll-section section-stats"
+             data-enter="54" data-leave="68" data-animation="stagger-up">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-top">
+            <span class="stat-number" data-value="25000" data-decimals="0">0</span>
+          </div>
+          <span class="stat-suffix">RPM</span>
+          <span class="stat-label">Peak blade speed</span>
+        </div>
+        <div class="stat">
+          <div class="stat-top">
+            <span class="stat-number" data-value="2" data-decimals="1">0</span>
+          </div>
+          <span class="stat-suffix">HP</span>
+          <span class="stat-label">Motor power</span>
+        </div>
+        <div class="stat">
+          <div class="stat-top">
+            <span class="stat-number" data-value="64" data-decimals="0">0</span>
+          </div>
+          <span class="stat-suffix">OZ</span>
+          <span class="stat-label">Pitcher capacity</span>
+        </div>
+        <div class="stat">
+          <div class="stat-top">
+            <span class="stat-number" data-value="5" data-decimals="0">0</span>
+          </div>
+          <span class="stat-suffix">YR</span>
+          <span class="stat-label">Warranty</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Programs — rotate-in, align-right, 70–82% -->
+    <section class="scroll-section section-content align-right"
+             data-enter="70" data-leave="82" data-animation="rotate-in">
+      <div class="section-inner">
+        <span class="section-label">005 / Intelligence</span>
+        <h2 class="section-heading">THE PERFECT<br>BLEND,<br>EVERY TIME</h2>
+        <p class="section-body">Smoothies. Hot soups. Nut butters. Frozen desserts. Six intelligent programs that think so you don't have to.</p>
+      </div>
+    </section>
+
+    <!-- CTA SECTION — fade-up, center, 85–end, persists -->
+    <section class="scroll-section section-cta"
+             data-enter="85" data-leave="115" data-animation="fade-up" data-persist="true">
+      <div class="cta-inner">
+        <span class="section-label">006 / Get Yours</span>
+        <h2 class="cta-heading">READY TO<br>BLEND?</h2>
+        <p class="cta-sub">Free shipping. 30-day returns. 5-year warranty.</p>
+        <a href="#" class="cta-button">Shop Now</a>
+      </div>
+    </section>
+
+  </div><!-- /#scroll-container -->
+
+  <script>window.VORTEX_FRAME_COUNT = 73;</script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

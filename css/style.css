@@ -1,0 +1,443 @@
+/* ============================================================
+   VORTEX — Blender Landing Page
+   Aesthetic: Industrial precision meets cinematic luxury
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap');
+
+:root {
+  --bg: #000000;
+  --surface: #0d0d0d;
+  --text: #f0ece5;
+  --text-dim: #a09890;
+  --muted: #555;
+  --accent: #e8d5a3;
+  --accent-dim: #b8a87a;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ── LOADER ───────────────────────────────────────────────── */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-brand {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  letter-spacing: 0.25em;
+  color: var(--text);
+}
+
+.loader-bar-wrap {
+  width: 220px;
+  height: 1px;
+  background: var(--muted);
+  position: relative;
+}
+
+#loader-bar {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.15s linear;
+}
+
+#loader-percent {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+/* ── FIXED HEADER ─────────────────────────────────────────── */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.75rem 3rem;
+  mix-blend-mode: difference;
+}
+
+.header-logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.2em;
+  color: #fff;
+}
+
+.header-nav {
+  display: flex;
+  gap: 2.5rem;
+}
+
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.nav-link:hover { opacity: 1; }
+
+/* ── HERO ─────────────────────────────────────────────────── */
+.hero-standalone {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 6vw;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+}
+
+.hero-heading {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 11vw, 10rem);
+  line-height: 0.88;
+  color: var(--text);
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+.hero-word {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.hero-tagline {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+  max-width: 320px;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.scroll-arrow {
+  animation: bob 1.6s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ── CANVAS ───────────────────────────────────────────────── */
+.canvas-wrap {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 90vh;
+  width: 90vh;
+  z-index: 5;
+  clip-path: circle(0% at 50% 50%);
+  will-change: clip-path, opacity;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── DARK OVERLAY ─────────────────────────────────────────── */
+#dark-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  background: rgba(0, 0, 0, 0.92);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* ── MARQUEE ──────────────────────────────────────────────── */
+.marquee-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 7;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+  white-space: nowrap;
+}
+
+#marquee-1 { top: 45%; }
+#marquee-2 { top: 55%; }
+
+.marquee-text {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 12vw;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  opacity: 0.06;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* ── SCROLL CONTAINER ─────────────────────────────────────── */
+#scroll-container {
+  position: relative;
+  height: 900vh;
+  z-index: 8;
+}
+
+/* ── SCROLL SECTIONS ──────────────────────────────────────── */
+.scroll-section {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.scroll-section.visible { pointer-events: auto; }
+
+/* Side-aligned text zones — product occupies center */
+.align-left {
+  padding-left: 5vw;
+  padding-right: 55vw;
+  justify-content: flex-start;
+}
+
+.align-right {
+  padding-left: 55vw;
+  padding-right: 5vw;
+  justify-content: flex-end;
+}
+
+.section-inner {
+  max-width: 38vw;
+}
+
+.section-label {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.2rem;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 4.5vw, 5rem);
+  line-height: 0.92;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+
+.section-body {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text-dim);
+  font-weight: 300;
+  max-width: 30ch;
+}
+
+/* ── STATS SECTION ────────────────────────────────────────── */
+.section-stats {
+  justify-content: center;
+  align-items: center;
+  padding: 0 8vw;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4vw;
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stat-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0;
+}
+
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  line-height: 1;
+  color: var(--text);
+}
+
+.stat-suffix {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 2rem);
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  margin-top: 0.3rem;
+}
+
+.stat-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+/* ── CTA SECTION ──────────────────────────────────────────── */
+.section-cta {
+  justify-content: center;
+  align-items: center;
+  padding: 0 5vw;
+}
+
+.cta-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cta-heading {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 8vw, 9rem);
+  line-height: 0.88;
+  color: var(--text);
+}
+
+.cta-sub {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  font-weight: 300;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 1rem 3.5rem;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background 0.25s ease, color 0.25s ease;
+  cursor: pointer;
+  pointer-events: auto;
+  margin-top: 0.5rem;
+}
+
+.cta-button:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+/* ── MOBILE ───────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .site-header { padding: 1.25rem 1.5rem; }
+  .header-nav { display: none; }
+
+  .hero-standalone { padding: 0 5vw; }
+  .hero-heading { font-size: clamp(4rem, 18vw, 7rem); }
+
+  #scroll-container { height: 600vh; }
+
+  .align-left,
+  .align-right {
+    padding: 0 6vw;
+    justify-content: center;
+  }
+
+  .section-inner { max-width: 100%; }
+  .section-heading { font-size: clamp(2.5rem, 9vw, 3.5rem); }
+
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 3rem 2rem; }
+
+  .marquee-text { font-size: 18vw; }
+
+  .cta-heading { font-size: clamp(3.5rem, 16vw, 6rem); }
+}
